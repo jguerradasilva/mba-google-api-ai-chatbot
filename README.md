@@ -68,6 +68,12 @@ GITHUB_TOKEN=COLE_AQUI_SEU_TOKEN
 
 Com o servidor rodando, acesse `http://localhost:3000`, digite uma pergunta e envie. Se o token estiver correto, o app retorna a resposta do chatbot. Se o token nao estiver configurado, o app mostra uma mensagem segura informando que falta configurar `GITHUB_TOKEN`.
 
+## Teste local realizado
+
+O projeto foi testado localmente com um token valido configurado apenas no arquivo `.env`. A rota `POST /api/chat` retornou resposta do modelo `gpt-4.1-mini-2025-04-14`, confirmando que o backend conseguiu autenticar e consultar a API do GitHub Models.
+
+Tambem foi validado que, sem token configurado, o aplicativo exibe uma mensagem segura avisando sobre a falta da variavel `GITHUB_TOKEN`, sem expor dados sensiveis no navegador.
+
 ## Variaveis de ambiente
 
 | Variavel | Obrigatoria | Padrao | Descricao |

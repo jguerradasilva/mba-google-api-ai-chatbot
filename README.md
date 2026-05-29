@@ -42,6 +42,32 @@ Aplicativo web inspirado na experiencia de busca do Google, mas funcionando como
    http://localhost:3000
    ```
 
+## Como o professor pode testar
+
+O avaliador pode clonar o projeto e executar os comandos abaixo:
+
+```bash
+git clone https://github.com/jguerradasilva/mba-google-api-ai-chatbot.git
+cd mba-google-api-ai-chatbot
+npm install
+cp .env.example .env
+npm run dev
+```
+
+No Windows PowerShell, a copia do `.env` pode ser feita assim:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Depois, basta editar o arquivo `.env` e informar um token proprio do GitHub com permissao `models: read`:
+
+```bash
+GITHUB_TOKEN=COLE_AQUI_SEU_TOKEN
+```
+
+Com o servidor rodando, acesse `http://localhost:3000`, digite uma pergunta e envie. Se o token estiver correto, o app retorna a resposta do chatbot. Se o token nao estiver configurado, o app mostra uma mensagem segura informando que falta configurar `GITHUB_TOKEN`.
+
 ## Variaveis de ambiente
 
 | Variavel | Obrigatoria | Padrao | Descricao |

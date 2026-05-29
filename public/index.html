@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Copilot Search</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a href="https://github.com/marketplace/models" target="_blank" rel="noreferrer">Modelos</a>
+      <a href="https://docs.github.com/en/rest/models/inference" target="_blank" rel="noreferrer">API</a>
+      <button class="text-button" id="clearChat" type="button">Limpar</button>
+    </header>
+
+    <main class="search-shell">
+      <section class="search-home" aria-labelledby="brand-title">
+        <h1 class="brand" id="brand-title" aria-label="Copilot Search">
+          <span class="blue">C</span><span class="red">o</span><span class="yellow">p</span><span class="blue">i</span><span class="green">l</span><span class="red">o</span><span class="blue">t</span>
+          <span class="green">S</span><span class="red">e</span><span class="yellow">a</span><span class="blue">r</span><span class="green">c</span><span class="red">h</span>
+        </h1>
+
+        <form class="search-form" id="chatForm">
+          <div class="search-box">
+            <span class="magnifier" aria-hidden="true"></span>
+            <label class="sr-only" for="prompt">Pergunta</label>
+            <textarea id="prompt" name="prompt" rows="1" autocomplete="off" placeholder="Pergunte qualquer coisa"></textarea>
+            <button class="icon-button" id="sendButton" type="submit" aria-label="Enviar pergunta" title="Enviar">
+              <span aria-hidden="true">↵</span>
+            </button>
+          </div>
+
+          <div class="actions">
+            <button type="submit">Pesquisa Copilot</button>
+            <button type="button" id="luckyButton">Estou com sorte</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="results" id="results" aria-live="polite" aria-label="Conversa"></section>
+    </main>
+
+    <template id="messageTemplate">
+      <article class="message">
+        <div class="message-meta"></div>
+        <div class="message-content"></div>
+      </article>
+    </template>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

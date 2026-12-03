@@ -1,50 +1,42 @@
-# Copilot Search
+<div align="center">
 
-Aplicativo web inspirado na experiencia de busca do Google, mas funcionando como um chatbot inteligente integrado ao GitHub Models, a API oficial de inferencia do GitHub usada no ecossistema de IA do GitHub/Copilot.
+# 🔎 Copilot Search
 
-## O que foi construido
+### Google-inspired AI chat powered by GitHub Models
 
-- Interface web responsiva em HTML, CSS e JavaScript.
-- Backend Node.js com Express para proteger o token no servidor.
-- Endpoint `POST /api/chat` que chama `https://models.github.ai/inference/chat/completions`.
-- Controle simples de limite de requisicoes para reduzir consumo de tokens.
-- `.env.example` com as variaveis necessarias, sem publicar segredo real.
+[![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Express](https://img.shields.io/badge/Express-4-000000?style=flat-square&logo=express&logoColor=white)](https://expressjs.com/)
+[![GitHub Models](https://img.shields.io/badge/GitHub-Models-181717?style=flat-square&logo=github&logoColor=white)](https://docs.github.com/github-models)
 
-## Como rodar
+*A standalone web chat that keeps its GitHub Models token on the server.*
 
-1. Instale as dependencias:
+[About](#-about) • [Features](#-features) • [Installation](#-installation-and-setup) • [Configuration](#️-configuration) • [Technology](#-technology-stack)
 
-   ```bash
-   npm install
-   ```
+</div>
 
-2. Copie o arquivo de exemplo:
+---
 
-   ```bash
-   cp .env.example .env
-   ```
+## 📖 About
 
-3. Edite `.env` e informe um token do GitHub com permissao `models: read`:
+Copilot Search is a Google-inspired search interface that works as an AI chatbot through the GitHub Models inference API. The Express backend protects credentials from the browser and applies a simple per-IP request limit.
 
-   ```bash
-   GITHUB_TOKEN=COLE_AQUI_SEU_TOKEN
-   ```
+## ✨ Features
 
-4. Inicie o servidor:
+- 💬 Responsive browser-based chat experience
+- 🔐 Server-side GitHub Models token handling
+- 🤖 `POST /api/chat` endpoint for model inference
+- ⏱️ Simple per-IP request limiting
+- 🧩 Configurable model and completion-token limits
+- 🛡️ Safe missing-token messages with no secret exposure
 
-   ```bash
-   npm run dev
-   ```
+## 🚀 Installation and Setup
 
-5. Acesse:
+### ✅ Prerequisites
 
-   ```text
-   http://localhost:3000
-   ```
+- Node.js 20+
+- A GitHub token with the `models: read` permission
 
-## Como o professor pode testar
-
-O avaliador pode clonar o projeto e executar os comandos abaixo:
+### ⚙️ Initial Setup
 
 ```bash
 git clone https://github.com/jguerradasilva/mba-google-api-ai-chatbot.git
@@ -54,47 +46,84 @@ cp .env.example .env
 npm run dev
 ```
 
-No Windows PowerShell, a copia do `.env` pode ser feita assim:
+On Windows PowerShell, create the environment file with:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Depois, basta editar o arquivo `.env` e informar um token proprio do GitHub com permissao `models: read`:
+Open [http://localhost:3000](http://localhost:3000).
 
-```bash
-GITHUB_TOKEN=COLE_AQUI_SEU_TOKEN
+## ⚙️ Configuration
+
+Set the token in `.env`:
+
+```env
+GITHUB_TOKEN=YOUR_TOKEN
 ```
 
-Com o servidor rodando, acesse `http://localhost:3000`, digite uma pergunta e envie. Se o token estiver correto, o app retorna a resposta do chatbot. Se o token nao estiver configurado, o app mostra uma mensagem segura informando que falta configurar `GITHUB_TOKEN`.
+| Variable | Required | Default | Description |
+|---|---:|---|---|
+| `GITHUB_TOKEN` | Yes | — | GitHub token with `models: read` |
+| `GITHUB_MODELS_TOKEN` | No | — | Alternative token variable |
+| `GITHUB_MODEL` | No | `openai/gpt-4.1-mini` | Model identifier |
+| `GITHUB_MODELS_ORG` | No | — | Optional organization attribution |
+| `MAX_COMPLETION_TOKENS` | No | `900` | Maximum output tokens |
+| `MAX_REQUESTS_PER_MINUTE` | No | `12` | Per-IP request limit |
+| `PORT` | No | `3000` | Local server port |
 
-## Teste local realizado
+> ⚠️ Never commit `.env` or expose a token in browser code.
 
-O projeto foi testado localmente com um token valido configurado apenas no arquivo `.env`. A rota `POST /api/chat` retornou resposta do modelo `gpt-4.1-mini-2025-04-14`, confirmando que o backend conseguiu autenticar e consultar a API do GitHub Models.
+## 📁 Project Structure
 
-Tambem foi validado que, sem token configurado, o aplicativo exibe uma mensagem segura avisando sobre a falta da variavel `GITHUB_TOKEN`, sem expor dados sensiveis no navegador.
+```text
+mba-google-api-ai-chatbot/
+├── public/           # Front-end files
+├── server.js         # Express server and API route
+├── .env.example      # Safe environment template
+├── package.json
+└── README.md
+```
 
-## Variaveis de ambiente
+## 🛠️ Technology Stack
 
-| Variavel | Obrigatoria | Padrao | Descricao |
-| --- | --- | --- | --- |
-| `GITHUB_TOKEN` | Sim | - | Token pessoal do GitHub com permissao `models: read`. |
-| `GITHUB_MODELS_TOKEN` | Nao | - | Alternativa a `GITHUB_TOKEN`, caso prefira separar nomes. |
-| `GITHUB_MODEL` | Nao | `openai/gpt-4.1-mini` | Modelo usado no GitHub Models. |
-| `GITHUB_MODELS_ORG` | Nao | - | Organizacao para atribuicao de uso. |
-| `MAX_COMPLETION_TOKENS` | Nao | `900` | Limite maximo de tokens por resposta. |
-| `MAX_REQUESTS_PER_MINUTE` | Nao | `12` | Limite simples de mensagens por minuto por IP. |
-| `PORT` | Nao | `3000` | Porta local do servidor. |
+| Technology | Purpose |
+|---|---|
+| Node.js | Server runtime |
+| Express | HTTP server and API endpoint |
+| GitHub Models | AI inference |
+| HTML, CSS, JavaScript | Browser interface |
+| dotenv | Local environment configuration |
 
-## Cuidados com a chave
+## 📚 Documentation and Resources
 
-Nunca coloque seu token dentro do HTML, CSS ou JavaScript do navegador. Este projeto le o token pelo `.env`, usa a chave apenas no backend e ignora arquivos `.env` no Git para evitar publicacao acidental.
+- [GitHub Models Quickstart](https://docs.github.com/en/enterprise-cloud@latest/github-models/quickstart)
+- [GitHub Models Inference API](https://docs.github.com/en/rest/models/inference)
 
-## Observacao sobre Copilot
+## 🤝 Contributing
 
-A API documentada atualmente para um app web standalone e o GitHub Models em `models.github.ai`. A rota direta do Copilot LLM foi documentada para agentes/extensoes do Copilot e depende do token enviado pelo proprio agente, entao este projeto usa o caminho oficial com PAT e escopo `models: read`.
+Contributions are welcome. Please keep credentials out of commits and describe any API or security changes clearly in pull requests.
 
-## Referencias
+## 📄 License
 
-- [GitHub Models quickstart](https://docs.github.com/en/enterprise-cloud@latest/github-models/quickstart)
-- [REST API endpoints for models inference](https://docs.github.com/en/rest/models/inference)
+No license has been specified yet. All rights are reserved unless the repository owner adds a license file.
+
+## 👤 Author
+
+**Developed by:** [@jguerradasilva](https://github.com/jguerradasilva)
+
+- LinkedIn: [jguerradasilva](https://www.linkedin.com/in/jguerradasilva/)
+- GitHub: [@jguerradasilva](https://github.com/jguerradasilva)
+
+## 📊 Project Status
+
+![Status](https://img.shields.io/badge/Status-Active-success?style=flat-square)
+![Security](https://img.shields.io/badge/Token-Server--side-blue?style=flat-square)
+
+<div align="center">
+
+### ⭐ If this project was useful, consider giving it a star!
+
+**Version:** 1.0.0 | **Last Update:** December 2026
+
+</div>
